@@ -114,7 +114,20 @@ fn paragraph() {
             position: None
         }))
         .unwrap(),
-        "я&#x44F;я\n",
+        "я\\_я\n",
         "should support escaping around non-ascii"
+    );
+
+    let output = to(&Node::Paragraph(Paragraph {
+        children: vec![Node::Text(Text {
+            value: String::from("For the purposes of Davidson’s project, however, it is assumed that we do not know in advance the ‘meanings ’ of ‘* ’ and ‘#’, and we are not defining an interpretation but, rather, constructing it as an empirical theory. The interpreter is, as it were, collecting evidence to the effect that: a is true-on-I if and only if a is true-in-the-speaker’s-language (these relativized truth predicates presuppose, as with Tarski’s definition of truth, a prior notion of truth sim- pliciter). To say that ‘* ’ (in the speaker’s language) means the same as ‘and’ (in English) is simply to say that I is correct. And note that I reveals the compositionality of the speaker’s language with respect to truth – how the truth value of a complex sentence depends on the truth values of its parts. In the interpretation of a natural language along these lines, the idea is that compositionality with respect to ‘meaning ’ will be revealed."),
+            position: None
+        })],
+        position: None
+    }))
+    .unwrap();
+    assert!(
+        output.contains("For the purposes of Davidson’s project"),
+        "should not panic when ascii escapes appear after multibyte chars"
     );
 }
